@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}About — RootLine{% endblock %}
+
+{% block content %}
+<section class="container tight">
+  <span class="eyebrow">Who we are</span>
+  <h1>We move cassava from the farm gate to your gate.</h1>
+  <p>RootLine connects households, restaurants, garri processors, and market resellers directly to cassava farms. You book what you need online, we handle the loading and the driving.</p>
+</section>
+
+<section class="bg-alt">
+  <div class="container">
+    <span class="eyebrow">How a booking becomes a delivery</span>
+    <h2>Five steps, one truck</h2>
+    <div class="journey-h">
+      <div class="step"><span class="num">01</span><h3>Book online</h3><p>Pick your product and quantity, then check out with your delivery address.</p></div>
+      <div class="step"><span class="num">02</span><h3>We accept</h3><p>Our team confirms the order and assigns it to an available driver.</p></div>
+      <div class="step"><span class="num">03</span><h3>Loaded on truck</h3><p>Your cassava is weighed and loaded straight from the farm.</p></div>
+      <div class="step"><span class="num">04</span><h3>On the road</h3><p>The driver heads out with your order and your delivery address.</p></div>
+      <div class="step"><span class="num">05</span><h3>Delivered</h3><p>Handed off at your gate — pay on delivery or as agreed at checkout.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="container grid-2">
+  <div>
+    <h2>Why people book with us</h2>
+    <p>We work with a small network of trusted farms so quality and pricing stay consistent, and we own our own trucks so nothing sits waiting for a third-party courier.</p>
+    <p>Every order is tracked from booking to delivery, and our team calls to confirm before a truck ever leaves the yard.</p>
+  </div>
+  <div class="card">
+    <h3>Our fleet</h3>
+    <p>Six trucks, six drivers, all based around Abuja and the surrounding states — able to carry anywhere from a single bag to a full farm order.</p>
+    <a href="{% url 'core:contact' %}" class="btn btn-outline btn-sm">Talk to our team</a>
+  </div>
+</section>
+{% endblock %}

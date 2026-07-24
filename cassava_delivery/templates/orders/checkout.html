@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Checkout — RootLine{% endblock %}
+
+{% block content %}
+<section class="container tight">
+  <span class="eyebrow">Last step</span>
+  <h1>Checkout</h1>
+  <p>Confirm your delivery details. Our team reviews every booking before a driver is assigned.</p>
+</section>
+
+<section class="container grid-2">
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<p class="helptext">{{ field.help_text }}</p>{% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary btn-block">Place booking</button>
+  </form>
+
+  <div class="card">
+    <h3>Order summary</h3>
+    {% for item in cart %}
+      <div class="summary-row"><span>{{ item.quantity }} × {{ item.product.name }}</span><span>₦{{ item.line_total }}</span></div>
+    {% endfor %}
+    <div class="summary-row"><span>Delivery fee</span><span>₦{{ cart.get_delivery_fee }}</span></div>
+    <div class="summary-row total"><span>Total</span><span>₦{{ cart.get_total }}</span></div>
+    <p class="helptext" style="margin-top:14px;">Payment is collected on delivery unless otherwise agreed with our team.</p>
+  </div>
+</section>
+{% endblock %}

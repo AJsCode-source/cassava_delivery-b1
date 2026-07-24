@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}RootLine — Book cassava, we drive it to you{% endblock %}
+
+{% block content %}
+
+<section class="hero container">
+  <div>
+    <span class="eyebrow">Farm to gate, by truck</span>
+    <h1>Book your cassava. We load the truck and drive it to your door.</h1>
+    <p>Tell us how much cassava you need — by the bag, the kilo, or the bundle. Once we accept your booking, a driver loads it onto a truck and delivers it straight to your address.</p>
+    <div class="hero-actions">
+      <a href="{% url 'products:list' %}" class="btn btn-primary">Book cassava now</a>
+      <a href="{% url 'core:about' %}" class="btn btn-outline">How it works</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow">Every order's route</span>
+    <div class="journey">
+      <div class="journey-step done">
+        <div class="journey-dot">✓</div>
+        <div><div class="journey-label">Booked</div><p class="journey-desc">You choose quantity and check out.</p></div>
+      </div>
+      <div class="journey-step current">
+        <div class="journey-dot">2</div>
+        <div><div class="journey-label">Accepted</div><p class="journey-desc">Our team confirms and assigns a driver.</p></div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">3</div>
+        <div><div class="journey-label">Loaded on truck</div><p class="journey-desc">Your cassava is weighed and loaded.</p></div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">4</div>
+        <div><div class="journey-label">On the road</div><p class="journey-desc">Track your driver's progress to you.</p></div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">5</div>
+        <div><div class="journey-label">Delivered</div><p class="journey-desc">Handed off at your gate.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt tight">
+  <div class="container stats">
+    <div class="stat"><div class="value">1,200+</div><div class="label">Bags delivered</div></div>
+    <div class="stat"><div class="value">48hr</div><div class="label">Average turnaround</div></div>
+    <div class="stat"><div class="value">6</div><div class="label">Trucks on the road</div></div>
+    <div class="stat"><div class="value">4.8/5</div><div class="label">Customer rating</div></div>
+  </div>
+</section>
+
+<section class="container">
+  <span class="eyebrow">Fresh off partner farms</span>
+  <h2>Featured for booking this week</h2>
+  <div class="grid-3">
+    {% for product in featured_products %}
+      <div class="card product-card">
+        <div class="product-thumb">🥔</div>
+        <h3 class="product-name">{{ product.name }}</h3>
+        {% if product.variety %}<div class="product-variety">{{ product.variety }}</div>{% endif %}
+        <div class="product-price">₦{{ product.price }} <small>{{ product.get_unit_display }}</small></div>
+        <a href="{% url 'products:list' %}" class="btn btn-primary btn-sm">Book this</a>
+      </div>
+    {% empty %}
+      <p>Products will show up here once they're added in the admin panel.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bg-route">
+  <div class="container" style="text-align:center;">
+    <h2>Ready to book your cassava?</h2>
+    <p>Pick a quantity, check out, and we'll have a driver on the way.</p>
+    <a href="{% url 'products:list' %}" class="btn btn-accent">See products &amp; price</a>
+  </div>
+</section>
+
+{% endblock %}

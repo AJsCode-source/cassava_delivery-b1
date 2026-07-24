@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Your cart — RootLine{% endblock %}
+
+{% block content %}
+<section class="container tight">
+  <span class="eyebrow">Before checkout</span>
+  <h1>Your cart</h1>
+</section>
+
+<section class="container">
+  {% if cart|length == 0 %}
+    <div class="empty-state">
+      <div class="icon">🚚</div>
+      <h3>Your cart is empty</h3>
+      <p>Book some cassava first and it'll show up here.</p>
+      <a href="{% url 'products:list' %}" class="btn btn-primary">Browse products &amp; price</a>
+    </div>
+  {% else %}
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th class="num">Unit price</th>
+          <th class="num">Quantity</th>
+          <th class="num">Line total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart %}
+          <tr>
+            <td data-label="Product">
+              <strong>{{ item.product.name }}</strong><br>
+              <span class="helptext">{{ item.product.get_unit_display }}</span>
+            </td>
+            <td class="num" data-label="Unit price">₦{{ item.product.price }}</td>
+            <td class="num" data-label="Quantity">
+              <form method="post" action="{% url 'orders:cart_update' item.product.id %}" class="qty-update-form">
+                {% csrf_token %}
+                <input type="number" name="quantity" min="1" value="{{ item.quantity }}">
+                <button type="submit" class="btn btn-outline btn-sm">Update</button>
+              </form>
+            </td>
+            <td class="num" data-label="Line total">₦{{ item.line_total }}</td>
+            <td data-label="">
+              <form method="post" action="{% url 'orders:cart_remove' item.product.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline btn-sm">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="card cart-summary">
+      <div class="summary-row"><span>Subtotal</span><span>₦{{ cart.get_subtotal }}</span></div>
+      <div class="summary-row"><span>Delivery fee</span><span>₦{{ cart.get_delivery_fee }}</span></div>
+      <div class="summary-row total"><span>Total</span><span>₦{{ cart.get_total }}</span></div>
+      <a href="{% url 'orders:checkout' %}" class="btn btn-primary btn-block" style="margin-top:14px;">Proceed to checkout</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

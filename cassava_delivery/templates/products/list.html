@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Products & Price — RootLine{% endblock %}
+
+{% block content %}
+<section class="container tight">
+  <span class="eyebrow">Current price list</span>
+  <h1>Products &amp; price</h1>
+  <p>Choose your quantity below. Minimum order quantities apply per product — a driver won't load a truck for less.</p>
+</section>
+
+<section class="container">
+  <div class="grid-3">
+    {% for product in products %}
+      <div class="card product-card">
+        <div class="product-thumb">🥔</div>
+        <h3 class="product-name">{{ product.name }}</h3>
+        {% if product.variety %}<div class="product-variety">{{ product.variety }}</div>{% endif %}
+        {% if product.description %}<p>{{ product.description }}</p>{% endif %}
+        <div class="product-price">₦{{ product.price }} <small>{{ product.get_unit_display }}</small></div>
+        <p class="helptext">Minimum order: {{ product.min_order_qty }} {{ product.get_unit_display }}</p>
+
+        <form method="post" action="{% url 'orders:cart_add' product.id %}" class="qty-row">
+          {% csrf_token %}
+          <input type="number" name="quantity" min="{{ product.min_order_qty }}" value="{{ product.min_order_qty }}">
+          <button type="submit" class="btn btn-primary btn-sm">Add to cart</button>
+        </form>
+      </div>
+    {% empty %}
+      <div class="empty-state">
+        <div class="icon">🥔</div>
+        <h3>No products yet</h3>
+        <p>Add cassava products from the Django admin to see them here.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

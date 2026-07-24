@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Contact — RootLine{% endblock %}
+
+{% block content %}
+<section class="container tight">
+  <span class="eyebrow">Get in touch</span>
+  <h1>Questions about a booking or a bulk order?</h1>
+  <p>Send us a message and our team will call you back — usually within the same day.</p>
+</section>
+
+<section class="container grid-2">
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<p class="helptext">{{ field.help_text }}</p>{% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary btn-block">Send message</button>
+  </form>
+
+  <div class="card">
+    <h3>Reach us directly</h3>
+    <p><strong>Phone:</strong> {{ company_phone }}</p>
+    <p><strong>Email:</strong> {{ company_email }}</p>
+    <p><strong>Yard address:</strong> {{ company_address }}</p>
+    <p class="helptext">Booking a large order for a restaurant or processing business? Mention it in your message and we'll set up a standing delivery schedule.</p>
+  </div>
+</section>
+{% endblock %}
